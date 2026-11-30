@@ -13,3 +13,7 @@ seaborn>=0.12.2
 sqlalchemy>=2.0.38
 sympy>=1.10.1
 xgboost
+
+# Deep Learning - HITO 4: Clasificación de imágenes
+tensorflow>=2.15.0
+keras>=3.0.0

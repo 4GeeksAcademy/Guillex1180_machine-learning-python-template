@@ -1,3 +1,19 @@
 __pycache__
 .env
 .learn
+
+# Dataset original (demasiado grande para GitHub)
+dogs-vs-cats/
+
+# Dataset organizado con symlinks
+data/dogs-vs-cats/
+
+# Modelos entrenados (archivos pesados .h5 y .keras)
+models/*.h5
+models/*.keras
+
+# Archivos de imagen y capturas
+data/interim/*.png
+
+# Notebooks de solución (referencia)
+solution.es.ipynb
