@@ -157,6 +157,18 @@ def step_organize():
     print(f"      Test:  {test_dogs} perros + {test_cats} gatos = {test_dogs + test_cats}")
     print(f"      Total: {train_dogs + train_cats + test_dogs + test_cats} imágenes")
 
+    # Verificar symlinks rotos
+    result = subprocess.run(
+        ["find", TARGET_DIR, "-type", "l", "-xtype", "l"],
+        capture_output=True, text=True, timeout=10
+    )
+    broken = [l for l in result.stdout.strip().split('\n') if l]
+    if broken:
+        print(f"\n   ⚠️  Se encontraron {len(broken)} symlinks rotos. Revisa el dataset.")
+        print(f"      Ejemplo: {broken[0]}")
+    else:
+        print(f"   ✅ 0 symlinks rotos — todo correcto.")
+
 
 def step_cleanup():
     """Paso 4: Limpiar zip (opcional)."""

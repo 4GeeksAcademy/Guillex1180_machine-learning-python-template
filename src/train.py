@@ -13,6 +13,8 @@ Pasos:
 """
 
 import os
+os.environ['TF_CPP_MIN_LOG_LEVEL'] = '3'  # Silenciar warnings de TF
+
 import numpy as np
 import matplotlib.pyplot as plt
 import tensorflow as tf
@@ -43,9 +45,20 @@ LEARNING_RATE = 0.001
 os.makedirs(MODELS_DIR, exist_ok=True)
 os.makedirs(PLOTS_DIR, exist_ok=True)
 
+# Detectar dispositivo
+gpus = tf.config.list_physical_devices('GPU')
+device = "GPU" if gpus else "CPU"
+
 print("=" * 60)
 print("HITO 4 - Clasificación Perros vs Gatos con EfficientNet-B0")
 print("=" * 60)
+print(f"🖥️  Dispositivo detectado: {device}")
+print(f"   TensorFlow {tf.__version__} / Keras {tf.keras.__version__}")
+
+if not gpus:
+    print("\n   ⚠️  No se detectó GPU. EfficientNet-B0 (4.2M parámetros) entrenará en CPU.")
+    print("   💡 Recomendación: Usa una máquina con GPU (Google Colab, Paperspace, etc.)")
+    print("   ⏱️  El entrenamiento completo puede tomar varias horas en CPU.\n")
 
 # ──────────────────────────────────────────────
 # Paso 2: Visualización de imágenes de muestra
@@ -172,8 +185,12 @@ callbacks = [
     )
 ]
 
-steps_per_epoch = min(100, train_generator.samples // BATCH_SIZE)
-validation_steps = min(20, test_generator.samples // BATCH_SIZE)
+steps_per_epoch = train_generator.samples // BATCH_SIZE
+validation_steps = test_generator.samples // BATCH_SIZE
+
+print(f"\n   Steps por época: {steps_per_epoch} (train) / {validation_steps} (val)")
+print(f"   Total épocas configuradas: {EPOCHS}")
+print(f"   EarlyStopping patience: {PATIENCE} épocas\n")
 
 history = model.fit(
     train_generator,
